@@ -1,52 +1,13 @@
-// PatenteFacile service worker: the app shell and hashed assets
-// are cached so the installed PWA opens instantly and lessons
-// already fetched keep working on a weak connection. Actions
-// (POST /actions) always go to the network — progress is never
-// served stale from a cache.
-const CACHE = "patentefacile-pages-v1";
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(["./", "./index.html", "./manifest.webmanifest"])),
-  );
-  self.skipWaiting();
-});
-
+// This address is retired (Amr, 28-12-2026: one link only).
+// Clear every cache and unregister so no stale app shell
+// survives here; index.html redirects to the one link.
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
-    ),
-  );
-  self.clients.claim();
-});
-
-self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.pathname.endsWith("/actions")) return;
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
-          return res;
-        })
-        .catch(() => caches.match("./index.html")),
-    );
-    return;
-  }
-  event.respondWith(
-    caches.match(event.request).then(
-      (hit) =>
-        hit ??
-        fetch(event.request).then((res) => {
-          if (res.ok && url.origin === self.location.origin) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-          }
-          return res;
-        }),
-    ),
+    caches.keys()
+      .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+      .then(() => self.registration.unregister())
+      .then(() => self.clients.matchAll({ type: "window" }))
+      .then((clients) => clients.forEach((c) => c.navigate(c.url).catch(() => {}))),
   );
 });
