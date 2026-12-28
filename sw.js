@@ -4,13 +4,13 @@
 // (POST /actions) always go to the network — progress is never
 // served stale from a cache.
 //
-// Stability (Amr, 28-12-2026 blank beige screen): a new worker
+// Stability (28-12-2026 blank beige screen): a new worker
 // NEVER skipWaiting/clients.claim and the page never reloads
 // on controllerchange. The new shell precaches completely
 // (index + hashed JS/CSS) while the old version keeps
 // running, and it takes over on the next cold open only.
-const CACHE = "patentefacile-pages-v23";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-xagszkfe.js","./App-nd60a3yb.js","./main-pexj3a5c.css"];
+const CACHE = "patentefacile-pages-v24";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-etmzp3sj.js","./App-1nv7mr25.js","./main-pexj3a5c.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
