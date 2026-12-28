@@ -9,8 +9,8 @@
 // on controllerchange. The new shell precaches completely
 // (index + hashed JS/CSS) while the old version keeps
 // running, and it takes over on the next cold open only.
-const CACHE = "patentefacile-pages-v18";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-q01gp60s.js","./App-b5txdg6a.js","./main-9hhk8v85.css"];
+const CACHE = "patentefacile-pages-v19";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-1btxy6qc.js","./App-0d5zfwaj.js","./main-1k9sqdse.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
