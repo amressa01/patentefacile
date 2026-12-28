@@ -3,7 +3,7 @@
 // already fetched keep working on a weak connection. Actions
 // (POST /actions) always go to the network — progress is never
 // served stale from a cache.
-const CACHE = "patentefacile-pages-v4";
+const CACHE = "patentefacile-pages-v5";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
