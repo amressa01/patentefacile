@@ -9,8 +9,8 @@
 // on controllerchange. The new shell precaches completely
 // (index + hashed JS/CSS) while the old version keeps
 // running, and it takes over on the next cold open only.
-const CACHE = "patentefacile-pages-v20";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-ntzfjvbf.js","./App-9n3rdy6b.js","./main-gk3v4pzx.css"];
+const CACHE = "patentefacile-v21";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-61tvyyq6.js","./App-3amghrez.js","./main-c1cfzf2p.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
@@ -18,9 +18,17 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))),
-    ),
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+      // 1000-user rule: the cache is capped; oldest entries go
+      // first so hashed assets from old builds cannot grow it
+      // without bound between cache-name bumps.
+      const cache = await caches.open(CACHE);
+      const entries = await cache.keys();
+      for (const req of entries.slice(0, Math.max(0, entries.length - 300)))
+        await cache.delete(req);
+    })(),
   );
 });
 
@@ -47,7 +55,11 @@ self.addEventListener("fetch", (event) => {
         hit ??
         fetch(event.request)
           .then((res) => {
-            if (res.ok && url.origin === self.location.origin) {
+            if (
+              res.ok &&
+              url.origin === self.location.origin &&
+              /\.(?:js|css|png|jpg|jpeg|webp|svg|woff2?|webmanifest)$/.test(url.pathname)
+            ) {
               const copy = res.clone();
               caches.open(CACHE).then((cache) => cache.put(event.request, copy));
             }
