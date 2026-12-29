@@ -10,7 +10,7 @@
 // (index + hashed JS/CSS) while the old version keeps
 // running, and it takes over on the next cold open only.
 const CACHE = "patentefacile-pages-v38";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-wv2qvbch.js","./App-hqnw3bjc.js","./main-g4k0fyhy.css"];
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-8fsreph4.js","./App-ta0zg7f4.js","./main-g4k0fyhy.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
