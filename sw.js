@@ -4,17 +4,28 @@
 // (POST /actions) always go to the network — progress is never
 // served stale from a cache.
 //
-// Stability (28-12-2026 blank beige screen) + forced update
-// (29-12-2026, Amr video: old click sound alive on iPhone):
-// the new shell precaches completely (index + hashed JS/CSS)
-// before it can activate, so activation never serves a half-
-// arrived deploy. The page asks a fully-installed waiting
-// worker to skipWaiting ONLY before any interaction, then
-// reloads once — a stale bundle cannot survive a cold open
-// or a return to the foreground. No clients.claim, no reload
-// on controllerchange, never a mid-lesson takeover.
-const CACHE = "patentefacile-pages-v40";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-bp9mnp9x.js","./App-3bk2dp2k.js","./main-g4k0fyhy.css"];
+// Forced upgrade (29-12-2026, v41 — Amr: «لم يتم الاصلاح»
+// after v40): the page-side guard could not rescue a phone
+// pinned to an old bundle, because the new guard code only
+// runs once the new bundle loads, and the old bundle never
+// activated/reloaded. The rescue therefore lives HERE, in
+// the one file the browser fetches for update checks no
+// matter which bundle is running (the old guard's
+// registration.update(), navigation checks, periodic checks):
+//   1. Install precaches the COMPLETE new shell first
+//      (cache:"reload", bypassing GitHub Pages max-age=600),
+//      so activation can never serve a half-arrived deploy
+//      (the 28-12 blank-beige lesson).
+//   2. skipWaiting immediately — no waiting for every client
+//      to close, which a resumed iOS PWA may never do.
+//   3. Activate deletes every old cache, claims clients, and
+//      on an UPGRADE (an old cache existed) navigates each
+//      window client once onto the fresh shell. Activate
+//      fires once per worker version, so this cannot loop.
+//      Account/session/progress (localStorage + server) are
+//      untouched; only Cache Storage is cleared.
+const CACHE = "patentefacile-pages-v41";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-wd62rs4a.js","./App-137zyqn5.js","./main-g4k0fyhy.css"];
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
@@ -23,13 +34,11 @@ self.addEventListener("message", (event) => {
 });
 
 self.addEventListener("install", (event) => {
-  // cache:"reload" — GitHub Pages serves max-age=600, and a
-  // precache filled from that HTTP cache would reinstall the
-  // stale shell under the new cache name.
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" })))),
+      .then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -37,14 +46,23 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
+      const isUpgrade = keys.some((k) => k !== CACHE);
       await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
-      // 1000-user rule: the cache is capped; oldest entries go
-      // first so hashed assets from old builds cannot grow it
-      // without bound between cache-name bumps.
+      // 1000-user rule: cap the cache; oldest entries go first
+      // so hashed assets cannot grow it without bound.
       const cache = await caches.open(CACHE);
       const entries = await cache.keys();
       for (const req of entries.slice(0, Math.max(0, entries.length - 300)))
         await cache.delete(req);
+      await self.clients.claim();
+      if (isUpgrade) {
+        const clients = await self.clients.matchAll({ type: "window" });
+        await Promise.all(
+          clients.map((client) =>
+            client.navigate(client.url).catch(() => null),
+          ),
+        );
+      }
     })(),
   );
 });
