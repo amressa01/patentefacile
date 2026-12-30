@@ -24,8 +24,8 @@
 //      fires once per worker version, so this cannot loop.
 //      Account/session/progress (localStorage + server) are
 //      untouched; only Cache Storage is cleared.
-const CACHE = "patentefacile-pages-v66";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-25y883g4.js","./opening-examples-data-rc8sya7q.js","./App-r9494mqs.js","./main-2yqczv0j.css"];
+const CACHE = "patentefacile-pages-v67";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-fhbza3bt.js","./opening-examples-data-rc8sya7q.js","./App-gb5480ek.js","./main-2yqczv0j.css"];
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
