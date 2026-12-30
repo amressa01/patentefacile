@@ -25,7 +25,7 @@
 //      Account/session/progress (localStorage + server) are
 //      untouched; only Cache Storage is cleared.
 const CACHE = "patentefacile-pages-v48";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-0g2x1fxr.js","./App-292dgesc.js","./main-va32sbt4.css"];
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-x0bn53s9.js","./App-hrcrgce7.js","./main-va32sbt4.css"];
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
