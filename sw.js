@@ -24,8 +24,8 @@
 //      fires once per worker version, so this cannot loop.
 //      Account/session/progress (localStorage + server) are
 //      untouched; only Cache Storage is cleared.
-const CACHE = "patentefacile-pages-v50";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-pd0pngj0.js","./App-2gexvyj0.js","./main-k3nmnz1t.css"];
+const CACHE = "patentefacile-pages-v51";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-6095npam.js","./App-s0xfbygh.js","./main-k3nmnz1t.css"];
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
@@ -71,19 +71,27 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.pathname.endsWith("/actions")) return;
   if (event.request.mode === "navigate") {
+    // Warm open must not wait on the network (v51, Amr:
+    // «التطبيق بقى بيفتح في وقت اطول»): serve the cached shell
+    // immediately and revalidate in the background. A new
+    // version still lands through the update check above —
+    // install precaches the complete shell, skipWaiting, and
+    // activate navigates clients once — so cache-first here
+    // cannot pin the phone to an old bundle beyond one open.
+    const revalidate = fetch(event.request, { cache: "no-cache" })
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          void caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+        }
+        return res;
+      })
+      .catch(() => null);
+    event.waitUntil(revalidate);
     event.respondWith(
-      // Revalidate the shell on every navigation (cheap ETag
-      // 304 when unchanged) so a stale index.html in the HTTP
-      // cache can never pin the phone to an old bundle.
-      fetch(event.request, { cache: "no-cache" })
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match("./index.html")),
+      caches
+        .match("./index.html")
+        .then((hit) => hit ?? revalidate.then((res) => res ?? caches.match("./"))),
     );
     return;
   }
