@@ -1,10 +1,10 @@
 // PatenteFacile service worker (GitHub Pages copy), generated
 // by scripts/build-pages.mjs from scripts/pages-sw.mjs.
 // Do not edit the generated file; edit the template.
-const CACHE = "patentefacile-pages-v92-013e9ae8";
+const CACHE = "patentefacile-pages-v93-b91fed72";
 const RUNTIME = "patentefacile-runtime-v1";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./main-3w0cef8w.js","./opening-examples-data-2r5223a0.js","./App-dp4avgb6.js","./main-2yqczv0j.css","./apple-touch-icon.png"];
-const CRITICAL = new Set(["./","./index.html","./main-3w0cef8w.js","./opening-examples-data-2r5223a0.js","./App-dp4avgb6.js","./main-2yqczv0j.css"]);
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./main-pydnr2n3.js","./opening-examples-data-2r5223a0.js","./App-8p5cjmx1.js","./main-2yqczv0j.css","./apple-touch-icon.png"];
+const CRITICAL = new Set(["./","./index.html","./main-pydnr2n3.js","./opening-examples-data-2r5223a0.js","./App-8p5cjmx1.js","./main-2yqczv0j.css"]);
 const RUNTIME_MAX_ENTRIES = 800;
 const NETWORK_FIRST_TIMEOUT_MS = 3500;
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
@@ -147,7 +147,9 @@ self.addEventListener("install", (event) => {
         // entries already stored make the retry cheap.
         throw new Error("precache incomplete: " + criticalFailures.join(", "));
       }
-      await self.skipWaiting();
+      // No skipWaiting here: the page activates a waiting
+      // worker only outside a lesson (main.tsx), so an update
+      // can never take control mid-lesson.
     })(),
   );
 });
