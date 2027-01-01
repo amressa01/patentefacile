@@ -1,10 +1,10 @@
 // PatenteFacile service worker (GitHub Pages copy), generated
 // by scripts/build-pages.mjs from scripts/pages-sw.mjs.
 // Do not edit the generated file; edit the template.
-const CACHE = "patentefacile-pages-v95-bff4355a";
+const CACHE = "patentefacile-pages-v96-60e638e1";
 const RUNTIME = "patentefacile-runtime-v1";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-asrcj87s.js","./opening-examples-data-2r5223a0.js","./App-q0r0ap87.js","./chunk-f-ek0qj0xr.js","./chunk-7-yqz11wrq.js","./chunk-8-zkcyg1c7.js","./chunk-9-j4cv6yzv.js","./chunk-a-stq649qg.js","./chunk-b-newee45f.js","./chunk-c-3abttfmh.js","./chunk-d-4wx1ndjm.js","./chunk-e-wqs78c5r.js","./chunk-0-4rt65zv8.js","./chunk-1-svt50y30.js","./chunk-2-0c6p1k6p.js","./chunk-3-1e0npqj6.js","./chunk-4-s0ze0052.js","./chunk-5-62p2angj.js","./chunk-6-4vp4rz1p.js","./main-2yqczv0j.css"];
-const CRITICAL = new Set(["./","./index.html","./main-asrcj87s.js","./opening-examples-data-2r5223a0.js","./App-q0r0ap87.js","./chunk-f-ek0qj0xr.js","./chunk-7-yqz11wrq.js","./chunk-8-zkcyg1c7.js","./chunk-9-j4cv6yzv.js","./chunk-a-stq649qg.js","./chunk-b-newee45f.js","./chunk-c-3abttfmh.js","./chunk-d-4wx1ndjm.js","./chunk-e-wqs78c5r.js","./chunk-0-4rt65zv8.js","./chunk-1-svt50y30.js","./chunk-2-0c6p1k6p.js","./chunk-3-1e0npqj6.js","./chunk-4-s0ze0052.js","./chunk-5-62p2angj.js","./chunk-6-4vp4rz1p.js","./main-2yqczv0j.css"]);
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-gegg6rks.js","./opening-examples-data-2r5223a0.js","./App-4y29f0pd.js","./chunk-f-ek0qj0xr.js","./chunk-7-yqz11wrq.js","./chunk-8-zkcyg1c7.js","./chunk-9-j4cv6yzv.js","./chunk-a-stq649qg.js","./chunk-b-newee45f.js","./chunk-c-3abttfmh.js","./chunk-d-4wx1ndjm.js","./chunk-e-wqs78c5r.js","./chunk-0-4rt65zv8.js","./chunk-1-svt50y30.js","./chunk-2-0c6p1k6p.js","./chunk-3-1e0npqj6.js","./chunk-4-s0ze0052.js","./chunk-5-62p2angj.js","./chunk-6-4vp4rz1p.js","./main-2yqczv0j.css"];
+const CRITICAL = new Set(["./","./index.html","./main-gegg6rks.js","./opening-examples-data-2r5223a0.js","./App-4y29f0pd.js","./chunk-f-ek0qj0xr.js","./chunk-7-yqz11wrq.js","./chunk-8-zkcyg1c7.js","./chunk-9-j4cv6yzv.js","./chunk-a-stq649qg.js","./chunk-b-newee45f.js","./chunk-c-3abttfmh.js","./chunk-d-4wx1ndjm.js","./chunk-e-wqs78c5r.js","./chunk-0-4rt65zv8.js","./chunk-1-svt50y30.js","./chunk-2-0c6p1k6p.js","./chunk-3-1e0npqj6.js","./chunk-4-s0ze0052.js","./chunk-5-62p2angj.js","./chunk-6-4vp4rz1p.js","./main-2yqczv0j.css"]);
 const RUNTIME_MAX_ENTRIES = 800;
 const NETWORK_FIRST_TIMEOUT_MS = 3500;
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
