@@ -1,10 +1,10 @@
 // PatenteFacile service worker (GitHub Pages copy), generated
 // by scripts/build-pages.mjs from scripts/pages-sw.mjs.
 // Do not edit the generated file; edit the template.
-const CACHE = "patentefacile-pages-v93-b91fed72";
+const CACHE = "patentefacile-pages-v94-59dbe1db";
 const RUNTIME = "patentefacile-runtime-v1";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./main-pydnr2n3.js","./opening-examples-data-2r5223a0.js","./App-8p5cjmx1.js","./main-2yqczv0j.css","./apple-touch-icon.png"];
-const CRITICAL = new Set(["./","./index.html","./main-pydnr2n3.js","./opening-examples-data-2r5223a0.js","./App-8p5cjmx1.js","./main-2yqczv0j.css"]);
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./main-w9dky9sj.js","./opening-examples-data-2r5223a0.js","./App-xdpmtzcw.js","./chunk-f-ek0qj0xr.js","./chunk-7-yqz11wrq.js","./chunk-8-zkcyg1c7.js","./chunk-9-j4cv6yzv.js","./chunk-a-stq649qg.js","./chunk-b-newee45f.js","./chunk-c-3abttfmh.js","./chunk-d-4wx1ndjm.js","./chunk-e-wqs78c5r.js","./chunk-0-4rt65zv8.js","./chunk-1-svt50y30.js","./chunk-2-0c6p1k6p.js","./chunk-3-1e0npqj6.js","./chunk-4-s0ze0052.js","./chunk-5-62p2angj.js","./chunk-6-4vp4rz1p.js","./main-2yqczv0j.css"];
+const CRITICAL = new Set(["./","./index.html","./main-w9dky9sj.js","./opening-examples-data-2r5223a0.js","./App-xdpmtzcw.js","./chunk-f-ek0qj0xr.js","./chunk-7-yqz11wrq.js","./chunk-8-zkcyg1c7.js","./chunk-9-j4cv6yzv.js","./chunk-a-stq649qg.js","./chunk-b-newee45f.js","./chunk-c-3abttfmh.js","./chunk-d-4wx1ndjm.js","./chunk-e-wqs78c5r.js","./chunk-0-4rt65zv8.js","./chunk-1-svt50y30.js","./chunk-2-0c6p1k6p.js","./chunk-3-1e0npqj6.js","./chunk-4-s0ze0052.js","./chunk-5-62p2angj.js","./chunk-6-4vp4rz1p.js","./main-2yqczv0j.css"]);
 const RUNTIME_MAX_ENTRIES = 800;
 const NETWORK_FIRST_TIMEOUT_MS = 3500;
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
