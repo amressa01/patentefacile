@@ -28,7 +28,7 @@
       @media (prefers-reduced-motion:reduce){.pf-road::after,.pf-presplash .word{animation:none}}
     </style>
     <link rel="stylesheet" href="./main-2yqczv0j.css" />
-    <link rel="modulepreload" href="./App-vjq42hn3.js" /><script src="./main-kwvg2ghy.js" type="module"></script>
+    <link rel="modulepreload" href="./App-bsgs5kms.js" /><script src="./main-ya9fc4c9.js" type="module"></script>
   </head>
   <body>
     <div data-generated-space-root="">
@@ -39,9 +39,15 @@
     </div>
     <script>
       if ("serviceWorker" in navigator && window.top === window.self) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("./sw.js").catch(function () {});
-        });
+        // updateViaCache:"none" + immediate registration
+        // (01-01-2027): GitHub Pages serves sw.js with
+        // max-age=600, so a default update check could keep
+        // serving the previous shell from HTTP cache while
+        // the new one was already published. The update
+        // check must always revalidate sw.js itself.
+        navigator.serviceWorker
+          .register("./sw.js", { updateViaCache: "none" })
+          .catch(function () {});
       }
     </script>
   </body>
